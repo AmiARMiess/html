@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chapter 1: Learn HTML basics — document structure, tags, elements, attributes, headings, paragraphs and comments.">
+    <title>Chapter 01: HTML Basics — HTML5 Tutorial</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/highlight.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-badge" aria-hidden="true">5</span>
+                <span>HTML5 Tutorial<small>learn · code · ship</small></span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#chapters">Chapters</a>
+                <a href="../html5_basic.html">Cheat Sheet</a>
+                <a href="../quick_reference.html">Quick Reference</a>
+                <a class="github" href="https://github.com/AmiARMiess/html-tutorial" target="_blank" rel="noopener">GitHub ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Home</a><span>/</span><span>Chapter 01</span>
+            </nav>
+            <span class="kicker">Chapter 01 · Beginner</span>
+            <h1>HTML Basics</h1>
+            <p>What HTML actually is, how a document is structured, and how to write your very
+            first valid web page — no prior coding experience required.</p>
+            <div class="chips">
+                <span class="chip">⏱ 15 min read</span>
+                <span class="chip">Level: Beginner</span>
+                <span class="chip">Prerequisites: none</span>
+            </div>
+        </div>
+    </section>
+
+    <nav class="toc" aria-label="In this chapter">
+        <h2>In this chapter</h2>
+        <ol>
+            <li><a href="#what-is-html">What is HTML?</a></li>
+            <li><a href="#document">Anatomy of an HTML document</a></li>
+            <li><a href="#tags">Tags, elements &amp; nesting</a></li>
+            <li><a href="#attributes">Attributes</a></li>
+            <li><a href="#text">Headings &amp; paragraphs</a></li>
+            <li><a href="#emphasis">Emphasis, breaks &amp; rules</a></li>
+            <li><a href="#comments">Comments</a></li>
+            <li><a href="#void">Void elements</a></li>
+            <li><a href="#exercise">Your exercise</a></li>
+        </ol>
+    </nav>
+
+    <main class="content">
+        <h2 id="what-is-html">What is HTML?</h2>
+        <p><strong>HTML</strong> (HyperText Markup Language) is the standard language used to
+        structure content on the web. It is <em>not</em> a programming language — it doesn't
+        calculate or make decisions. HTML <em>describes</em> content: this is a heading, this is a
+        paragraph, this is a link.</p>
+        <p>Every page you have ever visited is, at its core, a text file full of HTML tags that
+        your browser reads and renders.</p>
+        <ul>
+            <li><strong>HTML</strong> — the structure (walls, rooms, doors)</li>
+            <li><strong>CSS</strong> — the presentation (paint, furniture, lighting)</li>
+            <li><strong>JavaScript</strong> — the behaviour (switches, doors that open, music)</li>
+        </ul>
+        <div class="callout note">
+            <strong class="label">Key idea</strong>
+            <p>"Markup" means tags wrapped around text that tell the browser what each piece of
+            content <em>is</em> — not how it should look.</p>
+        </div>
+
+        <h2 id="document">Anatomy of an HTML document</h2>
+        <p>Every HTML page follows the same skeleton. Copy this into a file called
+        <code>index.html</code>, open it in your browser, and you already have a working page:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My First Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello, world!&lt;/h1&gt;
+    &lt;p&gt;My journey starts here.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <ul>
+            <li><code>&lt;!DOCTYPE html&gt;</code> — must be the very first line; switches the
+            browser into standards mode (HTML5).</li>
+            <li><code>&lt;html lang="en"&gt;</code> — the root element. <code>lang</code> helps
+            screen readers pronounce text correctly and helps search engines.</li>
+            <li><code>&lt;head&gt;</code> — invisible information about the page (what the page
+            <em>is</em>).</li>
+            <li><code>&lt;meta charset="UTF-8"&gt;</code> — character encoding so emojis and
+            accents render correctly.</li>
+            <li><code>&lt;meta name="viewport"&gt;</code> — makes the page behave properly on
+            phones and tablets.</li>
+            <li><code>&lt;title&gt;</code> — the browser-tab text and your search-result headline.</li>
+            <li><code>&lt;body&gt;</code> — everything the user can see and interact with (what
+            the page <em>shows</em>).</li>
+        </ul>
+        <div class="callout tip">
+            <strong class="label">Remember</strong>
+            <p><strong>Head = metadata for machines. Body = content for humans.</strong> If you
+            can see it on screen, it belongs in the body.</p>
+        </div>
+
+        <h2 id="tags">Tags, elements &amp; nesting</h2>
+        <p>An <strong>element</strong> usually has an opening tag, content, and a closing tag
+        (note the forward slash):</p>
+<pre><code>&lt;p&gt;This is a paragraph.&lt;/p&gt;
+&lt;h2&gt;This is a heading&lt;/h2&gt;</code></pre>
+        <p>Elements can be <strong>nested</strong> inside each other — like Russian dolls. Always
+        close them in the reverse order you opened them:</p>
+<pre><code>&lt;article&gt;
+  &lt;h2&gt;My Article&lt;/h2&gt;
+  &lt;p&gt;Some &lt;strong&gt;bold&lt;/strong&gt; text.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+        <div class="callout warn">
+            <strong class="label">Never overlap tags</strong>
+            <p>This is invalid and browsers will guess (badly):
+            <code>&lt;strong&gt;&lt;em&gt;hi&lt;/strong&gt;&lt;/em&gt;</code>. Always nest
+            fully: <code>&lt;strong&gt;&lt;em&gt;hi&lt;/em&gt;&lt;/strong&gt;</code>.</p>
+        </div>
+
+        <h2 id="attributes">Attributes</h2>
+        <p>Attributes add extra information in the <em>opening</em> tag and always use the
+        <code>name="value"</code> shape:</p>
+<pre><code>&lt;a href="https://example.com" target="_blank" rel="noopener"&gt;Example&lt;/a&gt;
+&lt;img src="cat.jpg" alt="A sleeping orange cat" width="600" height="400"&gt;</code></pre>
+        <ul>
+            <li>Quote every attribute value — single or double quotes both work.</li>
+            <li>Attribute names are <strong>case-insensitive</strong>, but convention is all
+            lowercase: <code>classname</code>, not <code>className</code>.</li>
+            <li><strong>Boolean attributes</strong> are either on or off: <code>required</code>,
+            <code>disabled</code>, <code>checked</code>, <code>controls</code>.</li>
+            <li>Common globals: <code>id</code>, <code>class</code>, <code>title</code>,
+            <code>lang</code>, <code>data-*</code>.</li>
+        </ul>
+
+        <h2 id="text">Headings &amp; paragraphs</h2>
+        <p>HTML gives you six heading levels, <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>,
+        and one paragraph element, <code>&lt;p&gt;</code>:</p>
+<pre><code>&lt;h1&gt;My Website&lt;/h1&gt;          &lt;!-- the page's main topic --&gt;
+&lt;h2&gt;Section Title&lt;/h2&gt;       &lt;!-- sub-sections use h2 --&gt;
+&lt;p&gt;First paragraph of text.&lt;/p&gt;
+&lt;p&gt;A blank line in the file does NOT create a new paragraph.
+   You must use a second &amp;lt;p&amp;gt; element.&lt;/p&gt;</code></pre>
+        <div class="callout tip">
+            <strong class="label">Best practice</strong>
+            <p>Use headings to build an <strong>outline</strong>, not a font size. Keep to one
+            <code>&lt;h1&gt;</code> per page (your main topic) and never skip levels
+            (<code>h2 → h4</code>). Style sizes with CSS later.</p>
+        </div>
+
+        <h2 id="emphasis">Emphasis, breaks &amp; rules</h2>
+<pre><code>&lt;p&gt;This is &lt;strong&gt;important&lt;/strong&gt; and this is &lt;em&gt;emphasised&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;Line one&lt;br&gt;line two&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;A thematic break appears above.&lt;/p&gt;</code></pre>
+        <ul>
+            <li><code>&lt;strong&gt;</code> — strong importance (renders bold).</li>
+            <li><code>&lt;em&gt;</code> — stress emphasis (renders italic).</li>
+            <li><code>&lt;br&gt;</code> — force a line break (use sparingly, only inside things
+            like addresses or poems).</li>
+            <li><code>&lt;hr&gt;</code> — a thematic break between topics.</li>
+            <li><code>&lt;b&gt;</code>, <code>&lt;i&gt;</code> are purely visual with no added
+            meaning — prefer <code>strong</code>/<code>em</code>.</li>
+        </ul>
+
+        <h2 id="comments">Comments</h2>
+        <p>Comments are invisible to visitors but visible to anyone who reads your source. Use
+        them to label sections and leave notes to your future self:</p>
+<pre><code>&lt;!-- ===== HEADER SECTION ===== --&gt;
+&lt;p&gt;This text is visible.&lt;/p&gt;
+&lt;!-- TODO: add a photo here next week --&gt;</code></pre>
+        <div class="callout warn">
+            <strong class="label">Careful</strong>
+            <p>Comments are still in the HTML file — anyone can see them via <em>View Source</em>.
+            Never put secrets (passwords, keys) in a comment.</p>
+        </div>
+
+        <h2 id="void">Void elements</h2>
+        <p>Some elements have <strong>no content and no closing tag</strong>. They are called
+        void (or self-closing) elements:</p>
+<pre><code>&lt;img src="logo.svg" alt="Site logo"&gt;
+&lt;br&gt;  &lt;hr&gt;  &lt;meta&gt;  &lt;input&gt;  &lt;link&gt;  &lt;wbr&gt;</code></pre>
+        <p>The trailing slash in <code>&lt;img /&gt;</code> is optional in HTML5 — pick one style
+        and stay consistent.</p>
+
+        <h2 id="exercise">Your exercise 🏋️</h2>
+        <div class="exercise">
+            <h3>Build "All About Me"</h3>
+            <p>Create a file named <code>all-about-me.html</code> and complete the steps below.
+            Then paste it into the <a href="https://validator.w3.org/#validate_by_input"
+            target="_blank" rel="noopener">W3C Validator</a> and fix anything it reports.</p>
+            <ol>
+                <li>Start with the full document skeleton (doctype, <code>lang</code>, charset,
+                viewport, title).</li>
+                <li>Add an <code>&lt;h1&gt;</code> with your name and a short
+                <code>&lt;p&gt;</code> introduction.</li>
+                <li>Add an <code>&lt;h2&gt;</code> "My Hobbies" with an unordered list of three
+                items.</li>
+                <li>Add a link to your favourite website and an image with meaningful
+                <code>alt</code> text (use <code>https://placehold.co/600x400</code> as
+                <code>src</code>).</li>
+                <li>Add at least one comment marking the footer section.</li>
+            </ol>
+        </div>
+
+        <nav class="pager" aria-label="Chapter pagination">
+            <a href="../index.html"><span class="label">← Course overview</span>Back to home</a>
+            <a class="next" href="../02-links-images/index.html"><span class="label">Next chapter →</span>Links &amp; Images</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><span class="brand-badge" aria-hidden="true">5</span> HTML5 Tutorial</div>
+                    <p>A free, open-source, beginner-first guide to learning HTML.</p>
+                </div>
+                <div>
+                    <h4>Chapters</h4>
+                    <a href="../01-basics/index.html">1. HTML Basics</a>
+                    <a href="../02-links-images/index.html">2. Links &amp; Images</a>
+                    <a href="../03-lists-tables/index.html">3. Lists &amp; Tables</a>
+                    <a href="../04-forms/index.html">4. Forms &amp; Inputs</a>
+                </div>
+                <div>
+                    <h4>More</h4>
+                    <a href="../05-semantics/index.html">5. Semantic HTML</a>
+                    <a href="../06-multimedia/index.html">6. Multimedia</a>
+                    <a href="../07-metadata-seo/index.html">7. Metadata &amp; SEO</a>
+                    <a href="../08-final-project/index.html">8. Final Project</a>
+                </div>
+                <div>
+                    <h4>Reference</h4>
+                    <a href="../html5_basic.html">Basics Cheat Sheet</a>
+                    <a href="../quick_reference.html">Quick Reference</a>
+                    <a href="../index.html#resources">More resources</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 HTML5 Tutorial — MIT Licensed.</span>
+                <a href="../index.html">← Back to home</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+

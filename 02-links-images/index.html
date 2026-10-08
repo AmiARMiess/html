@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chapter 2: Learn HTML links and images — hyperlinks, relative and absolute paths, alt text, responsive images and lazy loading.">
+    <title>Chapter 02: Links &amp; Images — HTML5 Tutorial</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/highlight.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-badge" aria-hidden="true">5</span>
+                <span>HTML5 Tutorial<small>learn · code · ship</small></span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#chapters">Chapters</a>
+                <a href="../html5_basic.html">Cheat Sheet</a>
+                <a href="../quick_reference.html">Quick Reference</a>
+                <a class="github" href="https://github.com/AmiARMiess/html-tutorial" target="_blank" rel="noopener">GitHub ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Home</a><span>/</span><a href="../index.html#chapters">Chapters</a><span>/</span><span>Chapter 02</span>
+            </nav>
+            <span class="kicker">Chapter 02 · Beginner</span>
+            <h1>Links &amp; Images</h1>
+            <p>Hyperlinks are what make the web a <em>web</em>. Learn every link type, file path
+            rule, and image best practice — from alt text to responsive <code>srcset</code>.</p>
+            <div class="chips">
+                <span class="chip">⏱ 18 min read</span>
+                <span class="chip">Level: Beginner</span>
+                <span class="chip">Prerequisite: Chapter 01</span>
+            </div>
+        </div>
+    </section>
+
+    <nav class="toc" aria-label="In this chapter">
+        <h2>In this chapter</h2>
+        <ol>
+            <li><a href="#anatomy">Anatomy of a link</a></li>
+            <li><a href="#paths">Relative vs. absolute paths</a></li>
+            <li><a href="#special">Special link types</a></li>
+            <li><a href="#new-tab">New tabs, safely</a></li>
+            <li><a href="#link-text">Writing good link text</a></li>
+            <li><a href="#images">Images: src &amp; alt</a></li>
+            <li><a href="#sizing">Size &amp; prevent layout shift</a></li>
+            <li><a href="#responsive">Responsive images</a></li>
+            <li><a href="#lazy">Lazy loading</a></li>
+            <li><a href="#exercise">Your exercise</a></li>
+        </ol>
+    </nav>
+
+    <main class="content">
+        <h2 id="anatomy">Anatomy of a link</h2>
+        <p>Links are created with the anchor element <code>&lt;a&gt;</code>. The destination goes
+        in the <code>href</code> (hypertext reference) attribute:</p>
+<pre><code>&lt;a href="https://developer.mozilla.org"&gt;Visit MDN&lt;/a&gt;</code></pre>
+        <ul>
+            <li><strong><code>href</code></strong> — where the link goes (URL, file, or
+            <code>#fragment</code>).</li>
+            <li><strong><code>text</code></strong> — what the user clicks (must make sense read
+            alone).</li>
+            <li><strong><code>title</code></strong> — optional extra tooltip; never the only place
+            you put important info.</li>
+        </ul>
+
+        <h2 id="paths">Relative vs. absolute paths</h2>
+        <p><strong>Absolute</strong> paths include the full URL and leave your site.
+        <strong>Relative</strong> paths point to files inside (or around) your project — always
+        prefer these for internal pages:</p>
+        <table>
+            <thead>
+                <tr><th>Goal</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>File in the same folder</td><td><code>href="about.html"</code></td></tr>
+                <tr><td>File in a sub-folder</td><td><code>href="pages/contact.html"</code></td></tr>
+                <tr><td>Go up one folder</td><td><code>href="../styles/main.css"</code></td></tr>
+                <tr><td>Site root</td><td><code>href="/index.html"</code></td></tr>
+                <tr><td>Another website</td><td><code>href="https://example.com"</code></td></tr>
+            </tbody>
+        </table>
+        <div class="callout warn">
+            <strong class="label">Common beginner trap</strong>
+            <p>A leading <code>/</code> means "from the server root", <strong>not</strong> "from
+            the current folder". Opening a file straight from disk (<code>file://</code>) often
+            breaks root-relative links — use <code>../</code> style paths while learning.</p>
+        </div>
+
+        <h2 id="special">Special link types</h2>
+<pre><code>&lt;a href="mailto:hello@example.com"&gt;Email me&lt;/a&gt;
+&lt;a href="tel:+15551234567"&gt;Call us&lt;/a&gt;
+&lt;a href="#pricing"&gt;Jump to Pricing&lt;/a&gt;       &lt;!-- in-page anchor --&gt;
+&lt;a href="document.pdf" download&gt;Download CV&lt;/a&gt;</code></pre>
+        <p>In-page anchors point to an element's <code>id</code>: <code>&lt;section
+        id="pricing"&gt;</code>.</p>
+
+        <h2 id="new-tab">Opening links in a new tab, safely</h2>
+        <p>If you must open a new tab, add <code>rel="noopener"</code> — it stops the new page
+        from controlling your tab (a security risk) and improves performance:</p>
+<pre><code>&lt;a href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;
+  Example (opens in new tab)
+&lt;/a&gt;</code></pre>
+        <div class="callout note">
+            <strong class="label">Etiquette</strong>
+            <p>Links that open a new tab surprise keyboard and screen-reader users. Keep it rare,
+            and tell users with a visible "↗" or "(opens in new tab)" in the text.</p>
+        </div>
+
+        <h2 id="link-text">Writing good link text</h2>
+        <p>Screen-reader users often pull up a list of every link on a page out of context. That
+        makes vague links painful:</p>
+        <table>
+            <thead>
+                <tr><th>❌ Weak</th><th>✅ Strong</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>Click here</code></td><td><code>Read our pricing guide</code></td></tr>
+                <tr><td><code>More</code></td><td><code>More about our accessibility policy</code></td></tr>
+                <tr><td><code>https://…</code></td><td><code>MDN: HTML reference</code></td></tr>
+            </tbody>
+        </table>
+        <p>The link text should describe the destination on its own. Don't wrap whole paragraphs
+        in one link.</p>
+
+        <h2 id="images">Images: src &amp; alt</h2>
+        <p>The <code>&lt;img&gt;</code> element is <strong>void</strong> (no closing tag). It
+        needs <code>src</code> and, virtually always, <code>alt</code>:</p>
+<pre><code>&lt;img src="images/sunset.jpg" alt="Orange sunset over a calm sea"&gt;</code></pre>
+        <ul>
+            <li><strong>Informative image</strong> → <code>alt</code> describes what it shows, as
+            if you were reading the page aloud.</li>
+            <li><strong>Decorative image</strong> → <code>alt=""</code> (empty) so screen readers
+            skip it. Missing <code>alt</code> is always wrong.</li>
+            <li><strong>Linked image</strong> → the <code>alt</code> describes the
+            <em>destination</em>, not the picture.</li>
+        </ul>
+        <div class="callout warn">
+            <strong class="label">Avoid these</strong>
+            <p><code>image.jpg</code>, <code>photo</code>, or <code>IMG_2048.png</code> are not
+            alt text — they describe the file, not the meaning.</p>
+        </div>
+
+        <h2 id="sizing">Size &amp; prevent layout shift</h2>
+        <p>Always declare <code>width</code> and <code>height</code>. The browser reserves the
+        right amount of space while the image loads, so text doesn't jump around (this matters
+        for Google's Core Web Vitals):</p>
+<pre><code>&lt;img src="hero.jpg" alt="Team photo" width="1200" height="600" loading="lazy"&gt;</code></pre>
+        <p>CSS can still resize the image freely — these attributes only provide the aspect
+        ratio.</p>
+
+        <h2 id="responsive">Responsive images with srcset</h2>
+        <p>Serve different image sizes to different screens. The browser picks the best match
+        from the candidates in <code>srcset</code> using the <code>sizes</code> hint:</p>
+<pre><code>&lt;img
+  src="images/hero-800.jpg"
+  srcset="images/hero-400.jpg 400w,
+          images/hero-800.jpg 800w,
+          images/hero-1600.jpg 1600w"
+  sizes="(max-width: 600px) 100vw, 50vw"
+  alt="Sunset over a calm sea"
+  width="1600" height="900"&gt;</code></pre>
+        <ul>
+            <li><code>400w</code> = the candidate's real pixel width (the <code>w</code>
+            descriptor).</li>
+            <li><code>sizes</code> = how wide the image will display: <code>100vw</code> means
+            "full viewport width".</li>
+            <li>For art-directed crops (different image on mobile), wrap alternatives in
+            <code>&lt;picture&gt;</code>:</li>
+        </ul>
+<pre><code>&lt;picture&gt;
+  &lt;source media="(max-width: 600px)" srcset="images/hero-mobile.jpg"&gt;
+  &lt;img src="images/hero.jpg" alt="Sunset over a calm sea" width="1600" height="900"&gt;
+&lt;/picture&gt;</code></pre>
+
+        <h2 id="lazy">Lazy loading &amp; performance</h2>
+        <p>Add <code>loading="lazy"</code> to images far down the page so browsers don't download
+        them until the user scrolls near them:</p>
+<pre><code>&lt;img src="gallery/01.jpg" alt="…" loading="lazy" width="800" height="600"&gt;
+
+&lt;!-- The image at the top of the page should NOT be lazy: --&gt;
+&lt;img src="hero.jpg" alt="…" loading="eager" width="1600" height="900"&gt;</code></pre>
+        <div class="callout tip">
+            <strong class="label">Rule of thumb</strong>
+            <p>Lazy-load everything <em>below</em> the fold, never the hero image. Lazy loading
+            hurts more than it helps for content users see immediately.</p>
+        </div>
+
+        <h2 id="exercise">Your exercise 🏋️</h2>
+        <div class="exercise">
+            <h3>Build a resource page</h3>
+            <p>Create <code>my-links.html</code> and complete the steps below:</p>
+            <ol>
+                <li>Add five links to your favourite sites — at least one using a relative path
+                to a local file you create (<code>about.html</code>).</li>
+                <li>Add one <code>mailto:</code> link and one in-page anchor
+                (<code>#footer</code>).</li>
+                <li>Add two images: one informative (with descriptive <code>alt</code>) and one
+                decorative (with <code>alt=""</code>).</li>
+                <li>Give both images <code>width</code>/<code>height</code> and
+                <code>loading="lazy"</code>.</li>
+                <li>Run the page through the <a href="https://validator.w3.org/#validate_by_input"
+                target="_blank" rel="noopener">W3C Validator</a> until it's clean.</li>
+            </ol>
+        </div>
+
+        <nav class="pager" aria-label="Chapter pagination">
+            <a href="../01-basics/index.html"><span class="label">← Previous</span>HTML Basics</a>
+            <a class="next" href="../03-lists-tables/index.html"><span class="label">Next chapter →</span>Lists &amp; Tables</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><span class="brand-badge" aria-hidden="true">5</span> HTML5 Tutorial</div>
+                    <p>A free, open-source, beginner-first guide to learning HTML.</p>
+                </div>
+                <div>
+                    <h4>Chapters</h4>
+                    <a href="../01-basics/index.html">1. HTML Basics</a>
+                    <a href="../02-links-images/index.html">2. Links &amp; Images</a>
+                    <a href="../03-lists-tables/index.html">3. Lists &amp; Tables</a>
+                    <a href="../04-forms/index.html">4. Forms &amp; Inputs</a>
+                </div>
+                <div>
+                    <h4>More</h4>
+                    <a href="../05-semantics/index.html">5. Semantic HTML</a>
+                    <a href="../06-multimedia/index.html">6. Multimedia</a>
+                    <a href="../07-metadata-seo/index.html">7. Metadata &amp; SEO</a>
+                    <a href="../08-final-project/index.html">8. Final Project</a>
+                </div>
+                <div>
+                    <h4>Reference</h4>
+                    <a href="../html5_basic.html">Basics Cheat Sheet</a>
+                    <a href="../quick_reference.html">Quick Reference</a>
+                    <a href="../index.html#resources">More resources</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 HTML5 Tutorial — MIT Licensed.</span>
+                <a href="../index.html">← Back to home</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+

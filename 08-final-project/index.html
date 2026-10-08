@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chapter 8: The final project — build a complete, accessible, multi-page website from scratch and publish it for free.">
+    <title>Chapter 08: Final Project — HTML5 Tutorial</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/highlight.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-badge" aria-hidden="true">5</span>
+                <span>HTML5 Tutorial<small>learn · code · ship</small></span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#chapters">Chapters</a>
+                <a href="../html5_basic.html">Cheat Sheet</a>
+                <a href="../quick_reference.html">Quick Reference</a>
+                <a class="github" href="https://github.com/AmiARMiess/html-tutorial" target="_blank" rel="noopener">GitHub ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Home</a><span>/</span><a href="../index.html#chapters">Chapters</a><span>/</span><span>Chapter 08</span>
+            </nav>
+            <span class="kicker">Chapter 08 · Project</span>
+            <h1>Final Project</h1>
+            <p>Put it all together: build a complete, accessible, multi-page personal website —
+            then validate it and publish it to the world for free.</p>
+            <div class="chips">
+                <span class="chip">⏱ 45–90 min</span>
+                <span class="chip">Level: All skills</span>
+                <span class="chip">Prerequisite: Chapters 01–07</span>
+            </div>
+        </div>
+    </section>
+
+    <nav class="toc" aria-label="In this chapter">
+        <h2>In this chapter</h2>
+        <ol>
+            <li><a href="#brief">The project brief</a></li>
+            <li><a href="#structure">File structure</a></li>
+            <li><a href="#head">The shared head</a></li>
+            <li><a href="#home">Building the home page</a></li>
+            <li><a href="#contact">Adding the contact form</a></li>
+            <li><a href="#checklist">Quality checklist</a></li>
+            <li><a href="#publish">Publish it free</a></li>
+            <li><a href="#next">Where to go next</a></li>
+        </ol>
+    </nav>
+
+    <main class="content">
+        <h2 id="brief">The project brief</h2>
+        <p>Build a <strong>three-page personal website</strong> you'd be happy to show an
+        employer or share with friends:</p>
+        <ul>
+            <li><strong><code>index.html</code></strong> — hero intro, a short "about me"
+            section, and a grid of 3 featured projects.</li>
+            <li><strong><code>projects.html</code></strong> — a longer list of your work with
+            images, descriptions and links.</li>
+            <li><strong><code>contact.html</code></strong> — an accessible contact form plus
+            your social links.</li>
+        </ul>
+        <p>Everything from the course applies: semantic landmarks, a correct heading hierarchy,
+        descriptive links and alt text, accessible forms, metadata, and zero validator errors.</p>
+        <div class="callout tip">
+            <strong class="label">Design freedom</strong>
+            <p>This course is about HTML — style with a single CSS file if you like, but the
+            grade comes from <strong>structure, semantics and accessibility</strong>. A plain
+            page with perfect markup beats a flashy page of div soup.</p>
+        </div>
+
+        <h2 id="structure">File structure</h2>
+        <p>Keep things tidy from the start — your future self will thank you:</p>
+<pre><code>my-site/
+├── index.html
+├── projects.html
+├── contact.html
+├── css/
+│   └── style.css
+├── images/
+│   ├── avatar.jpg
+│   ├── project-1.jpg
+│   ├── project-2.jpg
+│   └── project-3.jpg
+└── favicon.svg</code></pre>
+
+        <h2 id="head">The shared head</h2>
+        <p>Use this block at the top of every page (change only the <code>title</code> and
+        <code>description</code>):</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Amina Esson — Front-end Developer&lt;/title&gt;
+  &lt;meta name="description" content="Portfolio of Amina Esson: front-end
+        projects, writing and contact information."&gt;
+  &lt;meta property="og:title" content="Amina Esson — Front-end Developer"&gt;
+  &lt;meta property="og:type" content="website"&gt;
+  &lt;meta property="og:image" content="https://example.com/images/avatar.jpg"&gt;
+  &lt;link rel="icon" href="favicon.svg" type="image/svg+xml"&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;</code></pre>
+
+        <h2 id="home">Building the home page</h2>
+        <p>Here is a complete, well-formed skeleton for <code>index.html</code>. Notice how
+        every element from the course earns its place:</p>
+<pre><code>&lt;body&gt;
+  &lt;a class="skip-link" href="#main"&gt;Skip to content&lt;/a&gt;
+
+  &lt;header&gt;
+    &lt;nav aria-label="Main"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="index.html" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="projects.html"&gt;Projects&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="contact.html"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main id="main"&gt;
+    &lt;section aria-labelledby="intro-title"&gt;
+      &lt;h1 id="intro-title"&gt;Hi, I'm Amina — I build for the web.&lt;/h1&gt;
+      &lt;p&gt;Front-end developer who cares about accessibility and clean markup.&lt;/p&gt;
+      &lt;a class="btn" href="contact.html"&gt;Get in touch&lt;/a&gt;
+    &lt;/section&gt;
+
+    &lt;section aria-labelledby="work-title"&gt;
+      &lt;h2 id="work-title"&gt;Featured projects&lt;/h2&gt;
+      &lt;ul class="project-grid"&gt;
+        &lt;li&gt;
+          &lt;article&gt;
+            &lt;h3&gt;Weather dashboard&lt;/h3&gt;
+            &lt;p&gt;A fast, offline-friendly forecast app.&lt;/p&gt;
+            &lt;a href="projects.html#weather"&gt;Read the case study&lt;/a&gt;
+          &lt;/article&gt;
+        &lt;/li&gt;
+        &lt;!-- …two more… --&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;© 2026 Amina Esson &lt;a href="https://github.com/…"&gt;GitHub&lt;/a&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+        <ul>
+            <li>The <strong>skip link</strong> lets keyboard users jump straight past the
+            navigation.</li>
+            <li><code>aria-current="page"</code> tells screen readers which nav item is active.</li>
+            <li>Sections get <code>aria-labelledby</code> pointing at their heading — a precise
+            landmark name.</li>
+            <li>Link text ("Read the case study") describes the destination — no bare "click
+            here".</li>
+        </ul>
+
+        <h2 id="contact">Adding the contact form</h2>
+        <p>Everything from Chapter 04 in one compact, accessible form:</p>
+<pre><code>&lt;form action="https://formspree.io/f/your-id" method="POST"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Send me a message&lt;/legend&gt;
+
+    &lt;label for="name"&gt;Your name&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" autocomplete="name" required&gt;
+
+    &lt;label for="email"&gt;Email address&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" autocomplete="email" required&gt;
+
+    &lt;label for="message"&gt;Message&lt;/label&gt;
+    &lt;textarea id="message" name="message" rows="6" minlength="10" required&gt;&lt;/textarea&gt;
+
+    &lt;button type="submit"&gt;Send&lt;/button&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+        <div class="callout note">
+            <strong class="label">No server yet?</strong>
+            <p>Services like Formspree or Netlify Forms give you a working
+            <code>action</code> URL in minutes — pure HTML, no backend code.</p>
+        </div>
+
+        <h2 id="checklist">Quality checklist</h2>
+        <p>Before you call the project done, run through everything the course taught you:</p>
+        <table>
+            <thead>
+                <tr><th>Area</th><th>Pass criteria</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Structure</td><td>doctype, <code>lang</code>, charset, viewport, unique title &amp; description on every page</td></tr>
+                <tr><td>Semantics</td><td>one <code>&lt;main&gt;</code>, one <code>&lt;h1&gt;</code>, no skipped heading levels, landmarks for header/nav/aside/footer</td></tr>
+                <tr><td>Links</td><td>descriptive text, correct relative paths, no "click here"</td></tr>
+                <tr><td>Images</td><td>meaningful <code>alt</code> (or <code>alt=""</code>), width/height set, lazy loading below the fold</td></tr>
+                <tr><td>Forms</td><td>label for every control, sensible input types, required fields, keyboard test passed</td></tr>
+                <tr><td>Validation</td><td>zero errors on the <a href="https://validator.w3.org/#validate_by_input" target="_blank" rel="noopener">W3C Validator</a></td></tr>
+                <tr><td>Manual test</td><td>unplug the mouse: can you reach and use everything with Tab / Enter / Space?</td></tr>
+            </tbody>
+        </table>
+        <div class="callout tip">
+            <strong class="label">Pro move</strong>
+            <p>Open your page in a screen reader (VoiceOver on Mac, Narrator on Windows) and
+            navigate by headings. If the outline sounds confusing, your markup needs work.</p>
+        </div>
+
+        <h2 id="publish">Publish it free</h2>
+        <p>Share your site with the world in a few minutes using GitHub Pages:</p>
+        <ol>
+            <li>Create a GitHub repository named <code>yourname.github.io</code> (or any name
+            for a project site).</li>
+            <li>Push your <code>my-site/</code> folder contents to it:
+<pre><code>git init
+git add .
+git commit -m "Add personal website"
+git branch -M main
+git remote add origin https://github.com/yourname/yourname.github.io.git
+git push -u origin main</code></pre></li>
+            <li>Open <em>Settings → Pages</em> on GitHub, choose the <code>main</code> branch,
+            and save.</li>
+            <li>One minute later your site is live at
+            <code>https://yourname.github.io/</code>.</li>
+        </ol>
+
+        <h2 id="next">Where to go next</h2>
+        <p>Congratulations — you've finished the course! 🎉 HTML is the foundation; here's a
+        sensible next step for each path:</p>
+        <ul>
+            <li><strong>Make it beautiful</strong> → learn CSS: layout (Flexbox &amp; Grid),
+            typography, responsive design.</li>
+            <li><strong>Make it interactive</strong> → learn JavaScript: DOM events, fetching
+            data, form handling.</li>
+            <li><strong>Sharpen your HTML</strong> → deep-dive into ARIA, HTML Living Standard
+            docs, and reading other people's source (view-source is free tuition).</li>
+            <li><strong>Go professional</strong> → TypeScript, a framework (React, Vue,
+            Svelte), version control, and testing — all built on the markup you now know.</li>
+        </ul>
+        <div class="callout note">
+            <strong class="label">Keep this repo</strong>
+            <p>Star it on GitHub, revisit the <a href="../html5_basic.html">cheat sheet</a>
+            when you need a refresher, and consider contributing a fix or a new example — open
+            source grows when learners become contributors.</p>
+        </div>
+
+        <nav class="pager" aria-label="Chapter pagination">
+            <a href="../07-metadata-seo/index.html"><span class="label">← Previous</span>Metadata &amp; SEO</a>
+            <a class="next" href="../index.html"><span class="label">Course complete 🎉</span>Back to home</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><span class="brand-badge" aria-hidden="true">5</span> HTML5 Tutorial</div>
+                    <p>A free, open-source, beginner-first guide to learning HTML.</p>
+                </div>
+                <div>
+                    <h4>Chapters</h4>
+                    <a href="../01-basics/index.html">1. HTML Basics</a>
+                    <a href="../02-links-images/index.html">2. Links &amp; Images</a>
+                    <a href="../03-lists-tables/index.html">3. Lists &amp; Tables</a>
+                    <a href="../04-forms/index.html">4. Forms &amp; Inputs</a>
+                </div>
+                <div>
+                    <h4>More</h4>
+                    <a href="../05-semantics/index.html">5. Semantic HTML</a>
+                    <a href="../06-multimedia/index.html">6. Multimedia</a>
+                    <a href="../07-metadata-seo/index.html">7. Metadata &amp; SEO</a>
+                    <a href="../08-final-project/index.html">8. Final Project</a>
+                </div>
+                <div>
+                    <h4>Reference</h4>
+                    <a href="../html5_basic.html">Basics Cheat Sheet</a>
+                    <a href="../quick_reference.html">Quick Reference</a>
+                    <a href="../index.html#resources">More resources</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 HTML5 Tutorial — MIT Licensed.</span>
+                <a href="../index.html">← Back to home</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+
+

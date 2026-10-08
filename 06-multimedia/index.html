@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chapter 6: Learn HTML multimedia — audio, video, captions with track, responsive iframes and embed accessibility.">
+    <title>Chapter 06: Multimedia — HTML5 Tutorial</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/highlight.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-badge" aria-hidden="true">5</span>
+                <span>HTML5 Tutorial<small>learn · code · ship</small></span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#chapters">Chapters</a>
+                <a href="../html5_basic.html">Cheat Sheet</a>
+                <a href="../quick_reference.html">Quick Reference</a>
+                <a class="github" href="https://github.com/AmiARMiess/html-tutorial" target="_blank" rel="noopener">GitHub ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Home</a><span>/</span><a href="../index.html#chapters">Chapters</a><span>/</span><span>Chapter 06</span>
+            </nav>
+            <span class="kicker">Chapter 06 · Intermediate</span>
+            <h1>Multimedia</h1>
+            <p>Audio, video, captions and embeds — natively in HTML5, with fallbacks, poster
+            frames and the accessibility details most tutorials skip.</p>
+            <div class="chips">
+                <span class="chip">⏱ 15 min read</span>
+                <span class="chip">Level: Intermediate</span>
+                <span class="chip">Prerequisite: Chapter 05</span>
+            </div>
+        </div>
+    </section>
+
+    <nav class="toc" aria-label="In this chapter">
+        <h2>In this chapter</h2>
+        <ol>
+            <li><a href="#audio">Audio</a></li>
+            <li><a href="#video">Video</a></li>
+            <li><a href="#track">Captions with track</a></li>
+            <li><a href="#iframe">Embedding with iframe</a></li>
+            <li><a href="#responsive">Responsive media</a></li>
+            <li><a href="#checklist">Performance &amp; a11y checklist</a></li>
+            <li><a href="#exercise">Your exercise</a></li>
+        </ol>
+    </nav>
+
+    <main class="content">
+        <h2 id="audio">Audio</h2>
+        <p>The <code>&lt;audio&gt;</code> element ships a native player — no plugins. List
+        several <code>&lt;source&gt;</code> files so every browser gets a format it can play:</p>
+<pre><code>&lt;audio controls preload="metadata"&gt;
+  &lt;source src="episode.mp3" type="audio/mpeg"&gt;
+  &lt;source src="episode.ogg" type="audio/ogg"&gt;
+  &lt;p&gt;Your browser can't play audio.
+     &lt;a href="episode.mp3"&gt;Download the file&lt;/a&gt; instead.&lt;/p&gt;
+&lt;/audio&gt;</code></pre>
+        <table>
+            <thead>
+                <tr><th>Attribute</th><th>Does</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>controls</code></td><td>shows the play/pause UI (omit for custom players)</td></tr>
+                <tr><td><code>preload</code></td><td><code>none</code> / <code>metadata</code> / <code>auto</code> — what loads before the user presses play</td></tr>
+                <tr><td><code>loop</code></td><td>restarts when finished</td></tr>
+                <tr><td><code>muted</code></td><td>starts silent (required for autoplay)</td></tr>
+                <tr><td><code>autoplay</code></td><td>starts automatically — only works when also <code>muted</code></td></tr>
+            </tbody>
+        </table>
+        <div class="callout warn">
+            <strong class="label">Autoplay is hostile</strong>
+            <p>Sound that starts on its own breaks screen-reader users and drives visitors away.
+            Modern browsers block unmuted autoplay anyway. Default to
+            <code>preload="metadata"</code> to save bandwidth too.</p>
+        </div>
+
+        <h2 id="video">Video</h2>
+        <p>Same idea, with a <code>poster</code> image shown before playback:</p>
+<pre><code>&lt;video
+  width="640"
+  height="360"
+  controls
+  poster="thumb.jpg"
+  preload="metadata"
+&gt;
+  &lt;source src="clip.mp4" type="video/mp4"&gt;
+  &lt;source src="clip.webm" type="video/webm"&gt;
+  &lt;track kind="captions" src="clip.vtt" srclang="en" label="English" default&gt;
+  &lt;p&gt;Your browser can't play video.
+     &lt;a href="clip.mp4"&gt;Download it&lt;/a&gt;.&lt;/p&gt;
+&lt;/video&gt;</code></pre>
+        <ul>
+            <li>Always set <code>width</code>/<code>height</code> so the page doesn't jump while
+            the player loads.</li>
+            <li><strong>MP4 (H.264)</strong> covers virtually every browser; add WebM as a
+            second source for open-format enthusiasts.</li>
+            <li>The <code>&lt;p&gt;…&lt;/p&gt;</code> fallback only shows in browsers that don't
+            understand <code>&lt;video&gt;</code> at all (very old ones), but it costs nothing.</li>
+        </ul>
+
+        <h2 id="track">Captions with track</h2>
+        <p>The <code>&lt;track&gt;</code> element attaches text tracks to video or audio. Its
+        <code>src</code> is a <strong>WebVTT</strong> file (<code>.vtt</code>):</p>
+<pre><code>&lt;video controls&gt;
+  &lt;source src="lesson.mp4" type="video/mp4"&gt;
+  &lt;track kind="captions" src="lesson.vtt" srclang="en"
+         label="English" default&gt;
+  &lt;track kind="subtitles" src="lesson-fr.vtt" srclang="fr"
+         label="Français"&gt;
+&lt;/video&gt;</code></pre>
+        <table>
+            <thead>
+                <tr><th>kind</th><th>Means</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>captions</code></td><td>spoken dialogue + sounds, for deaf/hard-of-hearing users</td></tr>
+                <tr><td><code>subtitles</code></td><td>translation of dialogue for speakers of another language</td></tr>
+                <tr><td><code>descriptions</code></td><td>narration of important visuals</td></tr>
+                <tr><td><code>chapters</code></td><td>navigation markers between sections</td></tr>
+            </tbody>
+        </table>
+        <p>A minimal WebVTT file looks like this:</p>
+<pre><code>WEBVTT
+
+00:00:01.000 --&gt; 00:00:04.000
+Hello, and welcome to the course.</code></pre>
+        <div class="callout tip">
+            <strong class="label">Why bother</strong>
+            <p>Many people watch video with the sound off, and captions are a legal requirement
+            for much public-sector content. Captions are also indexed by search engines — a free
+            SEO win.</p>
+        </div>
+
+        <h2 id="iframe">Embedding with iframe</h2>
+        <p>An <code>&lt;iframe&gt;</code> embeds another document (YouTube, maps, CodePen).
+        Always give it a <code>title</code> and lock it down with <code>sandbox</code>:</p>
+<pre><code>&lt;iframe
+  width="560"
+  height="315"
+  src="https://www.youtube.com/embed/abc123"
+  title="Video: Learning HTML in 10 minutes"
+  loading="lazy"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowfullscreen
+  sandbox="allow-scripts allow-same-origin allow-presentation"
+&gt;&lt;/iframe&gt;</code></pre>
+        <ul>
+            <li><strong><code>title</code></strong> is required for accessibility — it's what
+            screen readers announce when the user reaches the frame.</li>
+            <li><strong><code>loading="lazy"</code></strong> keeps off-screen embeds from
+            slowing your page down.</li>
+            <li><strong><code>sandbox</code></strong> limits what the embedded page can do;
+            remove it only if an embed breaks and you trust the source.</li>
+            <li>Only embed content you trust — an iframe runs third-party code on your page.</li>
+        </ul>
+
+        <h2 id="responsive">Responsive media</h2>
+        <p>Never let a 640px player overflow a 360px phone. Two modern approaches:</p>
+<pre><code>/* CSS: keep the 16:9 ratio, fluid width */
+.video-wrap {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.video-wrap video,
+.video-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}</code></pre>
+<pre><code>&lt;!-- Or let the media itself stay fluid: --&gt;
+&lt;video width="100%" height="auto" controls&gt; … &lt;/video&gt;</code></pre>
+        <div class="callout note">
+            <strong class="label">Why aspect-ratio?</strong>
+            <p>It reserves space before the media loads, so the page below doesn't jump around
+            (Cumulative Layout Shift — a Core Web Vital).</p>
+        </div>
+
+        <h2 id="checklist">Performance &amp; accessibility checklist</h2>
+        <ul>
+            <li>Never autoplay with sound; if you autoplay at all, include
+            <code>muted</code>.</li>
+            <li>Use <code>preload="none"</code> or <code>"metadata"</code> — heavy videos should
+            not download until asked.</li>
+            <li>Ship captions (<code>&lt;track&gt;</code>) for every video with speech.</li>
+            <li>Every <code>&lt;iframe&gt;</code> needs a descriptive <code>title</code>.</li>
+            <li>Provide <code>width</code>/<code>height</code> or <code>aspect-ratio</code> to
+            prevent layout shift.</li>
+            <li>Always include a fallback link so users on ancient browsers can still access the
+            content.</li>
+            <li>Compress video (MP4/H.264 is the safe default) and consider lazy-loading
+            off-screen players.</li>
+        </ul>
+
+        <h2 id="exercise">Your exercise 🏋️</h2>
+        <div class="exercise">
+            <h3>Build a media page</h3>
+            <p>Create <code>media.html</code> with:</p>
+            <ol>
+                <li>An <code>&lt;audio&gt;</code> player with two source formats and a
+                download link fallback.</li>
+                <li>A <code>&lt;video&gt;</code> with a poster, MP4 + WebM sources, and a
+                <code>&lt;track kind="captions"&gt;</code> (write a tiny
+                <code>demo.vtt</code> file — even a fake sentence is fine).</li>
+                <li>A YouTube embed with a meaningful <code>title</code> and
+                <code>loading="lazy"</code>.</li>
+                <li>A CSS wrapper using <code>aspect-ratio: 16 / 9</code> around the video.</li>
+                <li>Validate the page — zero errors.</li>
+            </ol>
+        </div>
+
+        <nav class="pager" aria-label="Chapter pagination">
+            <a href="../05-semantics/index.html"><span class="label">← Previous</span>Semantic HTML</a>
+            <a class="next" href="../07-metadata-seo/index.html"><span class="label">Next chapter →</span>Metadata &amp; SEO</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><span class="brand-badge" aria-hidden="true">5</span> HTML5 Tutorial</div>
+                    <p>A free, open-source, beginner-first guide to learning HTML.</p>
+                </div>
+                <div>
+                    <h4>Chapters</h4>
+                    <a href="../01-basics/index.html">1. HTML Basics</a>
+                    <a href="../02-links-images/index.html">2. Links &amp; Images</a>
+                    <a href="../03-lists-tables/index.html">3. Lists &amp; Tables</a>
+                    <a href="../04-forms/index.html">4. Forms &amp; Inputs</a>
+                </div>
+                <div>
+                    <h4>More</h4>
+                    <a href="../05-semantics/index.html">5. Semantic HTML</a>
+                    <a href="../06-multimedia/index.html">6. Multimedia</a>
+                    <a href="../07-metadata-seo/index.html">7. Metadata &amp; SEO</a>
+                    <a href="../08-final-project/index.html">8. Final Project</a>
+                </div>
+                <div>
+                    <h4>Reference</h4>
+                    <a href="../html5_basic.html">Basics Cheat Sheet</a>
+                    <a href="../quick_reference.html">Quick Reference</a>
+                    <a href="../index.html#resources">More resources</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 HTML5 Tutorial — MIT Licensed.</span>
+                <a href="../index.html">← Back to home</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+

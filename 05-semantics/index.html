@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chapter 5: Learn semantic HTML — header, nav, main, article, section, aside, footer, heading hierarchy and landmark structure.">
+    <title>Chapter 05: Semantic HTML — HTML5 Tutorial</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/highlight.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-badge" aria-hidden="true">5</span>
+                <span>HTML5 Tutorial<small>learn · code · ship</small></span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#chapters">Chapters</a>
+                <a href="../html5_basic.html">Cheat Sheet</a>
+                <a href="../quick_reference.html">Quick Reference</a>
+                <a class="github" href="https://github.com/AmiARMiess/html-tutorial" target="_blank" rel="noopener">GitHub ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Home</a><span>/</span><a href="../index.html#chapters">Chapters</a><span>/</span><span>Chapter 05</span>
+            </nav>
+            <span class="kicker">Chapter 05 · Intermediate</span>
+            <h1>Semantic HTML</h1>
+            <p>Stop writing "div soup". Give every block of content a name that says what it
+            <em>is</em> — better for accessibility, SEO, and the next developer (probably you).</p>
+            <div class="chips">
+                <span class="chip">⏱ 16 min read</span>
+                <span class="chip">Level: Intermediate</span>
+                <span class="chip">Prerequisite: Chapter 04</span>
+            </div>
+        </div>
+    </section>
+
+    <nav class="toc" aria-label="In this chapter">
+        <h2>In this chapter</h2>
+        <ol>
+            <li><a href="#why">Why semantics matter</a></li>
+            <li><a href="#skeleton">The landmark skeleton</a></li>
+            <li><a href="#header-nav">header &amp; nav</a></li>
+            <li><a href="#main-article">main &amp; article</a></li>
+            <li><a href="#section-aside">section &amp; aside</a></li>
+            <li><a href="#footer">footer</a></li>
+            <li><a href="#divs">When div is still right</a></li>
+            <li><a href="#headings">Heading hierarchy</a></li>
+            <li><a href="#exercise">Your exercise</a></li>
+        </ol>
+    </nav>
+
+    <main class="content">
+        <h2 id="why">Why semantics matter</h2>
+        <p>A <strong>semantic</strong> element is one whose tag name clearly describes the
+        meaning of its content: <code>&lt;nav&gt;</code> is a navigation, whereas
+        <code>&lt;div class="nav"&gt;</code> is just an anonymous box that happens to be styled
+        like a menu.</p>
+        <ul>
+            <li><strong>Assistive technology</strong> — screen readers offer "jump to landmark"
+            navigation built from semantic elements.</li>
+            <li><strong>SEO</strong> — search engines understand page structure better, so the
+            important content reads as important.</li>
+            <li><strong>Maintainability</strong> — <code>&lt;article&gt;</code> tells a future
+            developer (or AI) far more than <code>&lt;div class="post-box-3"&gt;</code>.</li>
+            <li><strong>Free features</strong> — browsers give semantic elements built-in
+            keyboard and styling behaviour.</li>
+        </ul>
+        <div class="callout tip">
+            <strong class="label">The test</strong>
+            <p>If you could replace your <code>&lt;div&gt;</code> with a more specific element
+            and the meaning would be more accurate — do it.</p>
+        </div>
+
+        <h2 id="skeleton">The landmark skeleton</h2>
+        <p>Most pages share this shape. Copy it as your starting point every time:</p>
+<pre><code>&lt;body&gt;
+  &lt;header&gt;
+    &lt;a href="/"&gt;&lt;img src="logo.svg" alt="Acme home"&gt;&lt;/a&gt;
+    &lt;nav aria-label="Main"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/products"&gt;Products&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h1&gt;Article title&lt;/h1&gt;
+      &lt;section&gt;
+        &lt;h2&gt;A section of the article&lt;/h2&gt;
+        &lt;p&gt;…&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/article&gt;
+
+    &lt;aside&gt;
+      &lt;h2&gt;Related links&lt;/h2&gt;
+      &lt;p&gt;…&lt;/p&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;© 2026 Acme Inc.&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+
+        <h2 id="header-nav">header &amp; nav</h2>
+        <p><code>&lt;header&gt;</code> is introductory content for a page <em>or</em> a section —
+        logos, headings, author info. <code>&lt;nav&gt;</code> wraps major navigation blocks:</p>
+<pre><code>&lt;header&gt;
+  &lt;h1&gt;My Blog&lt;/h1&gt;
+  &lt;nav aria-label="Main"&gt;
+    &lt;a href="/"&gt;Home&lt;/a&gt; &lt;a href="/posts"&gt;Posts&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;article&gt;
+  &lt;header&gt;
+    &lt;h2&gt;Post title&lt;/h2&gt;
+    &lt;p&gt;By &lt;time datetime="2026-10-07"&gt;7 Oct 2026&lt;/time&gt;&lt;/p&gt;
+  &lt;/header&gt;
+  …
+&lt;/article&gt;</code></pre>
+        <p>Add <code>aria-label</code> when a page has several <code>&lt;nav&gt;</code> blocks
+        (e.g. "Main" and "Footer") so screen-reader users can tell them apart.</p>
+
+        <h2 id="main-article">main &amp; article</h2>
+        <ul>
+            <li><strong><code>&lt;main&gt;</code></strong> — the unique, dominant content of the
+            page. <strong>Exactly one per page</strong>, and never nested inside
+            <code>article</code>, <code>section</code> or another <code>main</code>.</li>
+            <li><strong><code>&lt;article&gt;</code></strong> — content that stands on its own and
+            would still make sense if syndicated elsewhere: a blog post, a comment, a product
+            card, a news story.</li>
+        </ul>
+        <div class="callout note">
+            <strong class="label">article vs. section</strong>
+            <p>Ask: "Would this content make sense extracted to an RSS feed or Wikipedia entry?"
+            Yes → <code>&lt;article&gt;</code>. No, it's just a themed chunk of this page →
+            <code>&lt;section&gt;</code>.</p>
+        </div>
+
+        <h2 id="section-aside">section &amp; aside</h2>
+        <ul>
+            <li><strong><code>&lt;section&gt;</code></strong> — a thematic grouping of content,
+            almost always introduced by a heading. If it has no heading, it's probably a
+            <code>div</code>.</li>
+            <li><strong><code>&lt;aside&gt;</code></strong> — content tangentially related to the
+            surrounding content: sidebars, pull quotes, related articles, glossary notes.</li>
+        </ul>
+<pre><code>&lt;section id="pricing"&gt;
+  &lt;h2&gt;Pricing&lt;/h2&gt;
+  &lt;p&gt;…&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;main&gt;
+  &lt;article&gt;…&lt;/article&gt;
+  &lt;aside&gt;
+    &lt;h2&gt;Related reading&lt;/h2&gt;
+    &lt;ul&gt;&lt;li&gt;&lt;a href="/css-grid"&gt;CSS Grid&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;</code></pre>
+
+        <h2 id="footer">footer</h2>
+        <p>The footer of the page <em>or</em> of any section: copyright, contact details, site
+        links, author info. Like <code>header</code>, it can appear multiple times — inside
+        <code>article</code> (author/date) as well as at the bottom of <code>body</code>.</p>
+
+        <h2 id="divs">When div is still right</h2>
+        <p><code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> are <strong>neutral
+        containers</strong> with no meaning. They're perfectly correct when you only need a hook
+        for CSS or JavaScript:</p>
+<pre><code>&lt;div class="card-grid"&gt;          &lt;!-- purely a styling wrapper --&gt;
+  &lt;span class="badge"&gt;New&lt;/span&gt; &lt;!-- inline styling hook --&gt;
+&lt;/div&gt;</code></pre>
+        <p>The rule: <strong>if a semantic element fits, use it; if not, div is honest</strong>.
+        A page of 100% divs is a page where nothing says what it is.</p>
+
+        <h2 id="headings">Heading hierarchy</h2>
+        <p>Headings form the outline screen readers and search engines navigate by:</p>
+<pre><code>&lt;h1&gt;Page title (one per page)&lt;/h1&gt;
+  &lt;h2&gt;Major section&lt;/h2&gt;
+    &lt;h3&gt;Sub-section&lt;/h3&gt;
+  &lt;h2&gt;Another major section&lt;/h2&gt;</code></pre>
+        <ul>
+            <li>One <code>&lt;h1&gt;</code> per page — it should match the page's main topic.</li>
+            <li>Never skip a level (<code>h2 → h4</code>); it breaks the outline.</li>
+            <li>Never pick a heading level for its size — that's what CSS is for.</li>
+        </ul>
+        <div class="callout tip">
+            <strong class="label">Also semantic</strong>
+            <p>Little elements with big meaning: <code>&lt;figure&gt;</code> +
+            <code>&lt;figcaption&gt;</code>, <code>&lt;time&gt;</code>,
+            <code>&lt;mark&gt;</code>, <code>&lt;strong&gt;</code>,
+            <code>&lt;details&gt;</code> + <code>&lt;summary&gt;</code> (a built-in
+            accordion), <code>&lt;blockquote&gt;</code> + <code>&lt;cite&gt;</code>,
+            <code>&lt;abbr&gt;</code>, and <code>&lt;code&gt;</code>.</p>
+        </div>
+
+        <h2 id="exercise">Your exercise 🏋️</h2>
+        <div class="exercise">
+            <h3>Fix the div soup</h3>
+            <p>Take any web page you've already built (or use this skeleton) and refactor it:</p>
+            <ol>
+                <li>Replace layout divs with <code>header</code>, <code>nav</code>,
+                <code>main</code>, <code>article</code>, <code>section</code>,
+                <code>aside</code> and <code>footer</code> as appropriate.</li>
+                <li>Make sure there is exactly one <code>&lt;main&gt;</code> and one
+                <code>&lt;h1&gt;</code>.</li>
+                <li>Fix the heading order — no skipped levels.</li>
+                <li>Wrap any photo + caption in <code>&lt;figure&gt;</code>.</li>
+                <li>Test keyboard navigation: does Tab move through your links in visual order?
+                Then run the <a href="https://validator.w3.org/#validate_by_input"
+                target="_blank" rel="noopener">W3C Validator</a>.</li>
+            </ol>
+        </div>
+
+        <nav class="pager" aria-label="Chapter pagination">
+            <a href="../04-forms/index.html"><span class="label">← Previous</span>Forms &amp; Inputs</a>
+            <a class="next" href="../06-multimedia/index.html"><span class="label">Next chapter →</span>Multimedia</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><span class="brand-badge" aria-hidden="true">5</span> HTML5 Tutorial</div>
+                    <p>A free, open-source, beginner-first guide to learning HTML.</p>
+                </div>
+                <div>
+                    <h4>Chapters</h4>
+                    <a href="../01-basics/index.html">1. HTML Basics</a>
+                    <a href="../02-links-images/index.html">2. Links &amp; Images</a>
+                    <a href="../03-lists-tables/index.html">3. Lists &amp; Tables</a>
+                    <a href="../04-forms/index.html">4. Forms &amp; Inputs</a>
+                </div>
+                <div>
+                    <h4>More</h4>
+                    <a href="../05-semantics/index.html">5. Semantic HTML</a>
+                    <a href="../06-multimedia/index.html">6. Multimedia</a>
+                    <a href="../07-metadata-seo/index.html">7. Metadata &amp; SEO</a>
+                    <a href="../08-final-project/index.html">8. Final Project</a>
+                </div>
+                <div>
+                    <h4>Reference</h4>
+                    <a href="../html5_basic.html">Basics Cheat Sheet</a>
+                    <a href="../quick_reference.html">Quick Reference</a>
+                    <a href="../index.html#resources">More resources</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 HTML5 Tutorial — MIT Licensed.</span>
+                <a href="../index.html">← Back to home</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chapter 7: Learn HTML metadata and SEO — titles, descriptions, Open Graph cards, favicons, canonical URLs and robots.">
+    <title>Chapter 07: Metadata &amp; SEO — HTML5 Tutorial</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/highlight.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-badge" aria-hidden="true">5</span>
+                <span>HTML5 Tutorial<small>learn · code · ship</small></span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#chapters">Chapters</a>
+                <a href="../html5_basic.html">Cheat Sheet</a>
+                <a href="../quick_reference.html">Quick Reference</a>
+                <a class="github" href="https://github.com/AmiARMiess/html-tutorial" target="_blank" rel="noopener">GitHub ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Home</a><span>/</span><a href="../index.html#chapters">Chapters</a><span>/</span><span>Chapter 07</span>
+            </nav>
+            <span class="kicker">Chapter 07 · Intermediate</span>
+            <h1>Metadata &amp; SEO</h1>
+            <p>The invisible tags that decide how your page appears in search results, browser
+            tabs, bookmarks and social-media shares.</p>
+            <div class="chips">
+                <span class="chip">⏱ 14 min read</span>
+                <span class="chip">Level: Intermediate</span>
+                <span class="chip">Prerequisite: Chapter 06</span>
+            </div>
+        </div>
+    </section>
+
+    <nav class="toc" aria-label="In this chapter">
+        <h2>In this chapter</h2>
+        <ol>
+            <li><a href="#where">Where metadata lives</a></li>
+            <li><a href="#essentials">The two must-haves</a></li>
+            <li><a href="#title">Crafting the title</a></li>
+            <li><a href="#description">Meta description</a></li>
+            <li><a href="#social">Open Graph &amp; Twitter cards</a></li>
+            <li><a href="#icons">Favicons &amp; theme colour</a></li>
+            <li><a href="#control">Canonical &amp; robots</a></li>
+            <li><a href="#exercise">Your exercise</a></li>
+        </ol>
+    </nav>
+
+    <main class="content">
+        <h2 id="where">Where metadata lives</h2>
+        <p>All page metadata belongs in the <code>&lt;head&gt;</code> — the part of the document
+        users never see but browsers, search engines and social platforms read carefully:</p>
+<pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Page title — Site name&lt;/title&gt;
+  &lt;meta name="description" content="…"&gt;
+  &lt;link rel="icon" href="/favicon.svg" type="image/svg+xml"&gt;
+&lt;/head&gt;</code></pre>
+        <div class="callout note">
+            <strong class="label">Order matters for charset</strong>
+            <p><code>&lt;meta charset&gt;</code> must appear within the first 1,024 bytes and
+            before any content — otherwise the browser may decode the page wrongly and show
+            mojibake.</p>
+        </div>
+
+        <h2 id="essentials">The two must-haves</h2>
+        <ul>
+            <li><strong><code>charset</code></strong> — UTF-8 covers virtually every character on
+            Earth, including emoji. Without it, accents and symbols break.</li>
+            <li><strong><code>viewport</code></strong> — without this single line, phones render
+            your page at 980px and zoom out, making everything tiny. It's the difference between
+            "responsive" and "unusable" on mobile.</li>
+        </ul>
+
+        <h2 id="title">Crafting the title</h2>
+        <p>The <code>&lt;title&gt;</code> is the most influential SEO tag on the page. It shows
+        in the browser tab, search results, and when someone bookmarks you:</p>
+<pre><code>&lt;!-- Formula: primary keyword — secondary keyword | Brand --&gt;
+&lt;title&gt;HTML Tutorial for Beginners — Free Course | HTML5 Tutorial&lt;/title&gt;</code></pre>
+        <ul>
+            <li>Every page needs a <strong>unique</strong> title — duplicate titles confuse
+            search engines.</li>
+            <li>Keep it around <strong>50–60 characters</strong>; longer titles get cut off
+            with "…".</li>
+            <li>Put the most important words first — the tail gets truncated.</li>
+            <li>Write for humans, not for keyword stuffing.</li>
+        </ul>
+
+        <h2 id="description">Meta description</h2>
+        <p>The description doesn't directly affect rankings, but it's your free ad copy in
+        search results — it heavily influences whether people click:</p>
+<pre><code>&lt;meta name="description"
+      content="A free, hands-on HTML5 course: 8 chapters, real examples and a
+               final project. Learn HTML from absolute zero."&gt;</code></pre>
+        <ul>
+            <li>Write a unique, human sentence per page — roughly <strong>120–160
+            characters</strong>.</li>
+            <li>Include the page's main keyword naturally near the start.</li>
+            <li>Promote the benefit, don't just repeat the title.</li>
+            <li>Missing or duplicate descriptions mean search engines will pick their own
+            snippet — often a random paragraph from your page.</li>
+        </ul>
+
+        <h2 id="social">Open Graph &amp; Twitter cards</h2>
+        <p>When someone shares your link on social media, these tags control the preview card
+        (title, description, image):</p>
+<pre><code>&lt;!-- Open Graph (Facebook, LinkedIn, WhatsApp, Discord…) --&gt;
+&lt;meta property="og:type" content="website"&gt;
+&lt;meta property="og:title" content="Learn HTML from Scratch — Free Course"&gt;
+&lt;meta property="og:description" content="8 guided chapters with real examples
+     and a final project. Start free today."&gt;
+&lt;meta property="og:image" content="https://example.com/og-cover.png"&gt;
+&lt;meta property="og:url" content="https://example.com/"&gt;
+
+&lt;!-- Twitter / X --&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;
+&lt;meta name="twitter:title" content="Learn HTML from Scratch — Free Course"&gt;
+&lt;meta name="twitter:image" content="https://example.com/og-cover.png"&gt;</code></pre>
+        <div class="callout tip">
+            <strong class="label">Image tip</strong>
+            <p>Use an absolute URL and a 1200×630 PNG. A page without
+            <code>og:image</code> looks bare in feeds — links with good images get noticeably
+            more clicks.</p>
+        </div>
+
+        <h2 id="icons">Favicons &amp; theme colour</h2>
+<pre><code>&lt;link rel="icon" href="/favicon.svg" type="image/svg+xml"&gt;
+&lt;link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"&gt;
+&lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt;
+&lt;meta name="theme-color" content="#e44d26"&gt;</code></pre>
+        <p>SVG favicons scale beautifully to every size; keep a PNG fallback for older browsers.
+        <code>theme-color</code> tints the mobile browser toolbar to match your brand.</p>
+
+        <h2 id="control">Canonical URLs &amp; robots</h2>
+        <p>Two tags that control how search engines treat your pages:</p>
+<pre><code>&lt;!-- The "official" version of this page (avoids duplicate-content issues) --&gt;
+&lt;link rel="canonical" href="https://example.com/articles/html-basics"&gt;
+
+&lt;!-- Tell search engines what to index --&gt;
+&lt;meta name="robots" content="index, follow"&gt;
+&lt;meta name="robots" content="noindex, nofollow"&gt;  &lt;!-- keep secret pages out --&gt;</code></pre>
+        <ul>
+            <li>Add a canonical when the same content is reachable at multiple URLs
+            (with/without <code>www</code>, trailing slash, tracking parameters).</li>
+            <li><code>noindex</code> is useful for staging sites, thank-you pages and internal
+            tools.</li>
+            <li>Also add <code>&lt;html lang="…"&gt;</code> (you already do) and an
+            <code>author</code> meta tag if you want credit in results.</li>
+        </ul>
+        <div class="callout warn">
+            <strong class="label">Skip these</strong>
+            <p>Ignore <code>meta keywords</code> (search engines dropped it years ago — your
+            competitors can read your strategy anyway) and never use
+            <code>http-equiv="refresh"</code> for redirects; it's an accessibility nightmare.</p>
+        </div>
+
+        <h2 id="exercise">Your exercise 🏋️</h2>
+        <div class="exercise">
+            <h3>Audit an existing page</h3>
+            <p>Pick any page you've built so far and improve its metadata:</p>
+            <ol>
+                <li>Check that charset and viewport are present, in that order, before any
+                content.</li>
+                <li>Rewrite the <code>&lt;title&gt;</code> using the
+                "keyword — keyword | Brand" formula (50–60 characters).</li>
+                <li>Write a fresh 120–160 character description.</li>
+                <li>Add Open Graph tags and verify them with the Facebook Sharing Debugger or
+                <a href="https://cards-dev.twitter.com/validator" target="_blank" rel="noopener"
+                >Twitter's card validator</a>.</li>
+                <li>Add a favicon and <code>theme-color</code>.</li>
+                <li>Compare the page's search-result snippet before and after.</li>
+            </ol>
+        </div>
+
+        <nav class="pager" aria-label="Chapter pagination">
+            <a href="../06-multimedia/index.html"><span class="label">← Previous</span>Multimedia</a>
+            <a class="next" href="../08-final-project/index.html"><span class="label">Next chapter →</span>Final Project</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><span class="brand-badge" aria-hidden="true">5</span> HTML5 Tutorial</div>
+                    <p>A free, open-source, beginner-first guide to learning HTML.</p>
+                </div>
+                <div>
+                    <h4>Chapters</h4>
+                    <a href="../01-basics/index.html">1. HTML Basics</a>
+                    <a href="../02-links-images/index.html">2. Links &amp; Images</a>
+                    <a href="../03-lists-tables/index.html">3. Lists &amp; Tables</a>
+                    <a href="../04-forms/index.html">4. Forms &amp; Inputs</a>
+                </div>
+                <div>
+                    <h4>More</h4>
+                    <a href="../05-semantics/index.html">5. Semantic HTML</a>
+                    <a href="../06-multimedia/index.html">6. Multimedia</a>
+                    <a href="../07-metadata-seo/index.html">7. Metadata &amp; SEO</a>
+                    <a href="../08-final-project/index.html">8. Final Project</a>
+                </div>
+                <div>
+                    <h4>Reference</h4>
+                    <a href="../html5_basic.html">Basics Cheat Sheet</a>
+                    <a href="../quick_reference.html">Quick Reference</a>
+                    <a href="../index.html#resources">More resources</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 HTML5 Tutorial — MIT Licensed.</span>
+                <a href="../index.html">← Back to home</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+

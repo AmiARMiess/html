@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chapter 3: Learn HTML lists and tables — ul, ol, dl, nesting, table structure, colspan, rowspan and accessible data tables.">
+    <title>Chapter 03: Lists &amp; Tables — HTML5 Tutorial</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/highlight.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-badge" aria-hidden="true">5</span>
+                <span>HTML5 Tutorial<small>learn · code · ship</small></span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#chapters">Chapters</a>
+                <a href="../html5_basic.html">Cheat Sheet</a>
+                <a href="../quick_reference.html">Quick Reference</a>
+                <a class="github" href="https://github.com/AmiARMiess/html-tutorial" target="_blank" rel="noopener">GitHub ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Home</a><span>/</span><a href="../index.html#chapters">Chapters</a><span>/</span><span>Chapter 03</span>
+            </nav>
+            <span class="kicker">Chapter 03 · Beginner</span>
+            <h1>Lists &amp; Tables</h1>
+            <p>Group related items with the three list types, then present real data in
+            well-structured, accessible tables.</p>
+            <div class="chips">
+                <span class="chip">⏱ 15 min read</span>
+                <span class="chip">Level: Beginner</span>
+                <span class="chip">Prerequisite: Chapter 02</span>
+            </div>
+        </div>
+    </section>
+
+    <nav class="toc" aria-label="In this chapter">
+        <h2>In this chapter</h2>
+        <ol>
+            <li><a href="#unordered">Unordered lists</a></li>
+            <li><a href="#ordered">Ordered lists</a></li>
+            <li><a href="#description">Description lists</a></li>
+            <li><a href="#nested">Nesting &amp; when to use which</a></li>
+            <li><a href="#table">Table anatomy</a></li>
+            <li><a href="#span">Colspan &amp; rowspan</a></li>
+            <li><a href="#accessible">Accessible tables</a></li>
+            <li><a href="#exercise">Your exercise</a></li>
+        </ol>
+    </nav>
+
+    <main class="content">
+        <h2 id="unordered">Unordered lists</h2>
+        <p>Use <code>&lt;ul&gt;</code> when the order of items doesn't matter. Every item is an
+        <code>&lt;li&gt;</code> (list item):</p>
+<pre><code>&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        <p>Browsers show bullets by default — that's presentation, which you'll later control
+        with CSS. The HTML stays the same.</p>
+
+        <h2 id="ordered">Ordered lists</h2>
+        <p>Use <code>&lt;ol&gt;</code> when sequence matters — steps, rankings, instructions:</p>
+<pre><code>&lt;ol&gt;
+  &lt;li&gt;Open your editor&lt;/li&gt;
+  &lt;li&gt;Create index.html&lt;/li&gt;
+  &lt;li&gt;Open it in the browser&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Useful optional attributes: --&gt;
+&lt;ol start="5"&gt;&lt;li&gt;Fifth item&lt;/li&gt;&lt;/ol&gt;
+&lt;ol reversed&gt;&lt;li&gt;Counting down…&lt;/li&gt;&lt;/ol&gt;</code></pre>
+        <div class="callout tip">
+            <strong class="label">Which one?</strong>
+            <p>If a reader would be confused by items in a different order, it's ordered. A list
+            of features? Unordered. A recipe? Always ordered.</p>
+        </div>
+
+        <h2 id="description">Description lists</h2>
+        <p><code>&lt;dl&gt;</code> pairs <em>terms</em> (<code>&lt;dt&gt;</code>) with their
+        <em>definitions</em> (<code>&lt;dd&gt;</code>) — perfect for FAQs, glossaries and
+        metadata:</p>
+<pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Structures content on the web.&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Styles that content.&lt;/dd&gt;
+  &lt;dd&gt;One term may have several definitions.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+
+        <h2 id="nested">Nesting &amp; when to use which</h2>
+        <p>Lists can nest — put a new list <em>inside</em> an <code>&lt;li&gt;</code>, never
+        between the parent <code>&lt;ul&gt;</code> and its items:</p>
+<pre><code>&lt;ul&gt;
+  &lt;li&gt;Front-end
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+      &lt;li&gt;CSS&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Back-end&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        <table>
+            <thead>
+                <tr><th>Type</th><th>Element</th><th>Use it when…</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Unordered</td><td><code>&lt;ul&gt;</code></td><td>order is irrelevant</td></tr>
+                <tr><td>Ordered</td><td><code>&lt;ol&gt;</code></td><td>order changes meaning</td></tr>
+                <tr><td>Description</td><td><code>&lt;dl&gt;</code></td><td>terms need explanations</td></tr>
+            </tbody>
+        </table>
+        <div class="callout warn">
+            <strong class="label">Don't fake layout with lists</strong>
+            <p>Menus are often built with lists — that's fine because they <em>are</em> lists of
+            links. But don't use list markup just to stack boxes side by side; that's CSS's job.</p>
+        </div>
+
+        <h2 id="table">Table anatomy</h2>
+        <p>Tables are for <strong>tabular data</strong> — rows and columns of related values.
+        Here is the full structure with all the good habits baked in:</p>
+<pre><code>&lt;table&gt;
+  &lt;caption&gt;Quarterly sales (2026)&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Product&lt;/th&gt;
+      &lt;th scope="col"&gt;Units sold&lt;/th&gt;
+      &lt;th scope="col"&gt;Revenue&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Widgets&lt;/th&gt;
+      &lt;td&gt;1,204&lt;/td&gt;
+      &lt;td&gt;$12,040&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Gadgets&lt;/th&gt;
+      &lt;td&gt;842&lt;/td&gt;
+      &lt;td&gt;$8,420&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Total&lt;/th&gt;
+      &lt;td&gt;2,046&lt;/td&gt;
+      &lt;td&gt;$20,460&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+        <ul>
+            <li><code>&lt;tr&gt;</code> — a table row; cells live inside it.</li>
+            <li><code>&lt;th&gt;</code> — header cell (bold + announced by screen readers).</li>
+            <li><code>&lt;td&gt;</code> — data cell.</li>
+            <li><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>
+            — group rows semantically (browsers add an implicit tbody).</li>
+            <li><code>&lt;caption&gt;</code> — the table's title; screen readers announce it
+            first. Place it as the first child.</li>
+        </ul>
+
+        <h2 id="span">Colspan &amp; rowspan</h2>
+        <p>Cells can stretch across multiple columns or rows:</p>
+<pre><code>&lt;table&gt;
+  &lt;caption&gt;Team contacts&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th scope="col" colspan="2"&gt;Engineering&lt;/th&gt;  &lt;!-- spans two columns --&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th scope="row" rowspan="2"&gt;Design&lt;/th&gt;       &lt;!-- spans two rows --&gt;
+    &lt;td&gt;Amina&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Leo&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+        <div class="callout warn">
+            <strong class="label">Keep it consistent</strong>
+            <p>Every row should end up with the same total cell count. If the browser's rendering
+            "looks squashed", a colspan/rowspan is usually miscalculated.</p>
+        </div>
+
+        <h2 id="accessible">Accessible tables</h2>
+        <ul>
+            <li>Always include a <code>&lt;caption&gt;</code> describing the table's purpose.</li>
+            <li>Use <code>scope="col"</code> / <code>scope="row"</code> on header cells so screen
+            readers can announce "Widgets · Units sold · 1,204" as the user moves around.</li>
+            <li><strong>Never use tables for page layout</strong> — that's what CSS Grid and
+            Flexbox are for. Layout tables trap screen-reader users in a fake grid.</li>
+            <li>On small screens, wrap the table in a scrollable container (a
+            <code>&lt;div&gt;</code> styled with <code>overflow-x: auto</code>) instead of
+            shrinking text to unreadable sizes.</li>
+        </ul>
+
+        <h2 id="exercise">Your exercise 🏋️</h2>
+        <div class="exercise">
+            <h3>Build an invoice table</h3>
+            <p>Create <code>invoice.html</code>:</p>
+            <ol>
+                <li>Build a table listing five items with columns for <em>Item</em>,
+                <em>Qty</em> and <em>Price</em>.</li>
+                <li>Add a <code>&lt;caption&gt;</code>, a <code>&lt;thead&gt;</code> with
+                <code>scope="col"</code> headers, and a <code>&lt;tfoot&gt;</code> with the total
+                (use <code>colspan</code> so "Total" spans the first two columns).</li>
+                <li>Add a second section with a nested unordered list inside an ordered list of
+                instructions.</li>
+                <li>Validate the page with the <a href="https://validator.w3.org/#validate_by_input"
+                target="_blank" rel="noopener">W3C Validator</a>.</li>
+            </ol>
+        </div>
+
+        <nav class="pager" aria-label="Chapter pagination">
+            <a href="../02-links-images/index.html"><span class="label">← Previous</span>Links &amp; Images</a>
+            <a class="next" href="../04-forms/index.html"><span class="label">Next chapter →</span>Forms &amp; Inputs</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><span class="brand-badge" aria-hidden="true">5</span> HTML5 Tutorial</div>
+                    <p>A free, open-source, beginner-first guide to learning HTML.</p>
+                </div>
+                <div>
+                    <h4>Chapters</h4>
+                    <a href="../01-basics/index.html">1. HTML Basics</a>
+                    <a href="../02-links-images/index.html">2. Links &amp; Images</a>
+                    <a href="../03-lists-tables/index.html">3. Lists &amp; Tables</a>
+                    <a href="../04-forms/index.html">4. Forms &amp; Inputs</a>
+                </div>
+                <div>
+                    <h4>More</h4>
+                    <a href="../05-semantics/index.html">5. Semantic HTML</a>
+                    <a href="../06-multimedia/index.html">6. Multimedia</a>
+                    <a href="../07-metadata-seo/index.html">7. Metadata &amp; SEO</a>
+                    <a href="../08-final-project/index.html">8. Final Project</a>
+                </div>
+                <div>
+                    <h4>Reference</h4>
+                    <a href="../html5_basic.html">Basics Cheat Sheet</a>
+                    <a href="../quick_reference.html">Quick Reference</a>
+                    <a href="../index.html#resources">More resources</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 HTML5 Tutorial — MIT Licensed.</span>
+                <a href="../index.html">← Back to home</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+

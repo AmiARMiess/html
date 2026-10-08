@@ -31,23 +31,42 @@ A comprehensive, beginner-friendly guide to mastering HTML5. This repository cov
    cd html-tutorial
 ```
 2. Open the folder in your code editor.
-3. Navigate to a chapter folder (e.g., `01-basics/`).
-4. Open any `.html` file in your browser to view the rendered output.
+3. Open [`index.html`](index.html) in your browser — that's the course home page with all 8 chapters linked.
+4. Jump into any chapter folder (e.g. `01-basics/`) and open its `index.html` to view the rendered lesson.
 5. Edit the markup, save, and refresh your browser to see changes instantly.
 
 💡 **Pro Tip:** Install the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension in VS Code for automatic browser reloading on save.
 
+## 📁 Repository Structure
+```
+html-tutorial/
+├── index.html              # 🏠 Course home page — start here!
+├── 01-basics/              # Chapter 01 — HTML Basics
+├── 02-links-images/        # Chapter 02 — Links & Images
+├── 03-lists-tables/        # Chapter 03 — Lists & Tables
+├── 04-forms/               # Chapter 04 — Forms & Inputs
+├── 05-semantics/           # Chapter 05 — Semantic HTML
+├── 06-multimedia/          # Chapter 06 — Multimedia
+├── 07-metadata-seo/        # Chapter 07 — Metadata & SEO
+├── 08-final-project/       # Chapter 08 — Final Project
+├── html5_basic.html        # 🎨 Visual HTML5 basics cheat sheet
+├── quick_reference.html    # ⚡ Printable quick reference note
+└── assets/
+    ├── css/style.css       # Shared design system (pure CSS)
+    └── js/highlight.js     # Tiny dependency-free code highlighter
+```
+
 ## 📖 Chapter Outline
 | Chapter | Topic | Key Concepts |
 |---------|-------|--------------|
-| `01` | HTML Basics | `<!DOCTYPE>`, tags, attributes, text elements, comments |
-| `02` | Links & Images | Relative/absolute paths, `srcset`, lazy loading, `alt` text |
-| `03` | Lists & Tables | `<ul>`, `<ol>`, `<dl>`, `<table>`, `<th>`, `<caption>` |
-| `04` | Forms & Inputs | `<form>`, input types, `<label>`, validation, accessibility |
-| `05` | Semantic HTML | `<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<footer>` |
-| `06` | Multimedia | `<audio>`, `<video>`, `<track>`, `<iframe>`, fallbacks |
-| `07` | Metadata & SEO | `<meta>`, `<title>`, Open Graph, favicons, document info |
-| `08` | Final Project | Build a complete, accessible multi-page website |
+| [`01`](01-basics/index.html) | HTML Basics | `<!DOCTYPE>`, tags, attributes, text elements, comments |
+| [`02`](02-links-images/index.html) | Links & Images | Relative/absolute paths, `srcset`, lazy loading, `alt` text |
+| [`03`](03-lists-tables/index.html) | Lists & Tables | `<ul>`, `<ol>`, `<dl>`, `<table>`, `<th>`, `<caption>` |
+| [`04`](04-forms/index.html) | Forms & Inputs | `<form>`, input types, `<label>`, validation, accessibility |
+| [`05`](05-semantics/index.html) | Semantic HTML | `<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<footer>` |
+| [`06`](06-multimedia/index.html) | Multimedia | `<audio>`, `<video>`, `<track>`, `<iframe>`, fallbacks |
+| [`07`](07-metadata-seo/index.html) | Metadata & SEO | `<meta>`, `<title>`, Open Graph, favicons, document info |
+| [`08`](08-final-project/index.html) | Final Project | Build a complete, accessible multi-page website |
 
 ## 🛠 Recommended Tools & Resources
 - 📖 [MDN Web Docs: HTML](https://developer.mozilla.org/en-US/docs/Web/HTML)

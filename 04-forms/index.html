@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chapter 4: Learn HTML forms — form elements, every input type, labels, validation, fieldsets and accessible form patterns.">
+    <title>Chapter 04: Forms &amp; Inputs — HTML5 Tutorial</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/highlight.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-badge" aria-hidden="true">5</span>
+                <span>HTML5 Tutorial<small>learn · code · ship</small></span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#chapters">Chapters</a>
+                <a href="../html5_basic.html">Cheat Sheet</a>
+                <a href="../quick_reference.html">Quick Reference</a>
+                <a class="github" href="https://github.com/AmiARMiess/html-tutorial" target="_blank" rel="noopener">GitHub ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Home</a><span>/</span><a href="../index.html#chapters">Chapters</a><span>/</span><span>Chapter 04</span>
+            </nav>
+            <span class="kicker">Chapter 04 · Intermediate</span>
+            <h1>Forms &amp; Inputs</h1>
+            <p>Forms are how the web talks back. Master every input type, real labels, browser
+            validation and the accessibility patterns that make forms usable by everyone.</p>
+            <div class="chips">
+                <span class="chip">⏱ 22 min read</span>
+                <span class="chip">Level: Intermediate</span>
+                <span class="chip">Prerequisite: Chapter 03</span>
+            </div>
+        </div>
+    </section>
+
+    <nav class="toc" aria-label="In this chapter">
+        <h2>In this chapter</h2>
+        <ol>
+            <li><a href="#anatomy">The form element</a></li>
+            <li><a href="#labels">Labels — the golden rule</a></li>
+            <li><a href="#types">Input types</a></li>
+            <li><a href="#controls">Textarea, select &amp; buttons</a></li>
+            <li><a href="#grouping">Grouping with fieldset</a></li>
+            <li><a href="#validation">Validation</a></li>
+            <li><a href="#usability">Usability extras</a></li>
+            <li><a href="#a11y">Accessibility checklist</a></li>
+            <li><a href="#exercise">Your exercise</a></li>
+        </ol>
+    </nav>
+
+    <main class="content">
+        <h2 id="anatomy">The form element</h2>
+        <p>A form wraps controls and tells the browser where and how to send the data:</p>
+<pre><code>&lt;form action="/subscribe" method="post"&gt;
+  &lt;label for="email"&gt;Email address&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required&gt;
+  &lt;button type="submit"&gt;Subscribe&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        <ul>
+            <li><strong><code>action</code></strong> — the URL that receives the data (a server
+            endpoint).</li>
+            <li><strong><code>method</code></strong> — <code>POST</code> for sending/creating data,
+            <code>GET</code> for searching (data goes into the URL).</li>
+            <li><strong><code>name</code></strong> — without it, a control's value is
+            <em>never</em> submitted. The most common beginner bug in forms.</li>
+        </ul>
+
+        <h2 id="labels">Labels — the golden rule</h2>
+        <p>Every control needs a <code>&lt;label&gt;</code>. Connect it with matching
+        <code>for</code> / <code>id</code> attributes and three things happen: clicking the text
+        focuses the input, screen readers announce the input correctly, and the tap target gets
+        bigger:</p>
+<pre><code>&lt;label for="username"&gt;Username&lt;/label&gt;
+&lt;input type="text" id="username" name="username"&gt;
+
+&lt;!-- Or wrap the input (no for/id needed): --&gt;
+&lt;label&gt;
+  Remember me
+  &lt;input type="checkbox" name="remember"&gt;
+&lt;/label&gt;</code></pre>
+        <div class="callout warn">
+            <strong class="label">Not a label</strong>
+            <p><code>placeholder</code> text disappears when the user types and is often skipped
+            by screen readers. Use it for hints — never as the only label.</p>
+        </div>
+
+        <h2 id="types">Input types</h2>
+        <p>One element, many behaviours — <code>type</code> changes the keyboard, validation and
+        the mobile UX:</p>
+        <table>
+            <thead>
+                <tr><th>Type</th><th>Shows / does</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>text</code></td><td>single-line text</td></tr>
+                <tr><td><code>email</code></td><td>email keyboard + built-in validation</td></tr>
+                <tr><td><code>password</code></td><td>masked characters</td></tr>
+                <tr><td><code>number</code></td><td>numeric keyboard, honours min/max/step</td></tr>
+                <tr><td><code>tel</code></td><td>phone keyboard</td></tr>
+                <tr><td><code>url</code></td><td>URL keyboard + validation</td></tr>
+                <tr><td><code>date</code> / <code>time</code></td><td>native date &amp; time pickers</td></tr>
+                <tr><td><code>range</code></td><td>slider (min/max/value)</td></tr>
+                <tr><td><code>color</code></td><td>colour picker</td></tr>
+                <tr><td><code>checkbox</code></td><td>independent on/off tick</td></tr>
+                <tr><td><code>radio</code></td><td>one choice per <code>name</code> group</td></tr>
+                <tr><td><code>file</code></td><td>file upload (add <code>accept</code>/<code>multiple</code>)</td></tr>
+                <tr><td><code>hidden</code></td><td>invisible data you still submit</td></tr>
+            </tbody>
+        </table>
+<pre><code>&lt;label for="age"&gt;Age&lt;/label&gt;
+&lt;input type="number" id="age" name="age" min="13" max="120" step="1"&gt;
+
+&lt;fieldset&gt;
+  &lt;legend&gt;Newsletter frequency&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="freq" value="daily" checked&gt; Daily&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="freq" value="weekly"&gt; Weekly&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+
+        <h2 id="controls">Textarea, select &amp; buttons</h2>
+        <p>Beyond <code>&lt;input&gt;</code>, three more building blocks:</p>
+<pre><code>&lt;label for="bio"&gt;Bio (max 200 characters)&lt;/label&gt;
+&lt;textarea id="bio" name="bio" rows="5" maxlength="200"&gt;&lt;/textarea&gt;
+
+&lt;label for="country"&gt;Country&lt;/label&gt;
+&lt;select id="country" name="country"&gt;
+  &lt;optgroup label="Africa"&gt;
+    &lt;option value="ng"&gt;Nigeria&lt;/option&gt;
+    &lt;option value="ke" selected&gt;Kenya&lt;/option&gt;
+  &lt;/optgroup&gt;
+  &lt;optgroup label="Europe"&gt;
+    &lt;option value="fr"&gt;France&lt;/option&gt;
+  &lt;/optgroup&gt;
+&lt;/select&gt;
+
+&lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;button type="reset"&gt;Clear form&lt;/button&gt;
+&lt;button type="button" onclick="alert('Hi')"&gt;Say hi&lt;/button&gt;</code></pre>
+        <div class="callout note">
+            <strong class="label">Buttons have types too</strong>
+            <p>A <code>&lt;button&gt;</code> inside a form defaults to
+            <code>type="submit"</code> — which can accidentally submit your form. Buttons that
+            only do something else must say <code>type="button"</code>.</p>
+        </div>
+
+        <h2 id="grouping">Grouping with fieldset &amp; legend</h2>
+        <p>Related controls belong in a <code>&lt;fieldset&gt;</code> with a
+        <code>&lt;legend&gt;</code> as their title. Screen readers announce the group name with
+        every control inside it:</p>
+<pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Shipping address&lt;/legend&gt;
+
+  &lt;label for="street"&gt;Street&lt;/label&gt;
+  &lt;input type="text" id="street" name="street" autocomplete="street-address" required&gt;
+
+  &lt;label for="city"&gt;City&lt;/label&gt;
+  &lt;input type="text" id="city" name="city" autocomplete="address-level2" required&gt;
+&lt;/fieldset&gt;</code></pre>
+        <p><strong>Radio buttons only work as a group when they share the same
+        <code>name</code></strong> — that's what makes them mutually exclusive.</p>
+
+        <h2 id="validation">Validation</h2>
+        <p>HTML5 can validate in the browser for free — no JavaScript required:</p>
+<pre><code>&lt;label for="username"&gt;Username (3–16 letters)&lt;/label&gt;
+&lt;input
+  type="text"
+  id="username"
+  name="username"
+  required
+  minlength="3"
+  maxlength="16"
+  pattern="[A-Za-z]+"
+  title="Letters only, 3–16 characters"
+&gt;
+
+&lt;label for="age"&gt;Age&lt;/label&gt;
+&lt;input type="number" id="age" name="age" min="13" max="120" required&gt;</code></pre>
+        <table>
+            <thead>
+                <tr><th>Attribute</th><th>Checks</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>required</code></td><td>the field can't be empty</td></tr>
+                <tr><td><code>minlength</code> / <code>maxlength</code></td><td>text length</td></tr>
+                <tr><td><code>min</code> / <code>max</code> / <code>step</code></td><td>numbers &amp; dates</td></tr>
+                <tr><td><code>pattern</code></td><td>a regular expression (use with <code>title</code>)</td></tr>
+                <tr><td><code>type="email"</code> / <code>url</code></td><td>format is valid</td></tr>
+            </tbody>
+        </table>
+        <div class="callout warn">
+            <strong class="label">Client-side is not enough</strong>
+            <p>Validation attributes are a courtesy to users — determined attackers bypass them
+            instantly. <strong>Always validate again on the server.</strong> Add
+            <code>novalidate</code> to the form only when you provide your own custom messages.</p>
+        </div>
+
+        <h2 id="usability">Usability extras</h2>
+<pre><code>&lt;input type="search" name="q" placeholder="Search docs…" autocomplete="off"&gt;
+&lt;input type="tel" name="phone" inputmode="tel" autocomplete="tel"&gt;
+&lt;input list="browsers" name="browser"&gt;
+&lt;datalist id="browsers"&gt;
+  &lt;option value="Chrome"&gt;&lt;option value="Firefox"&gt;&lt;option value="Safari"&gt;
+&lt;/datalist&gt;</code></pre>
+        <ul>
+            <li><code>autocomplete</code> — lets browsers fill addresses and cards correctly
+            (a huge win on mobile). Use the standard token names.</li>
+            <li><code>placeholder</code> — hint text only; always keep a real
+            <code>&lt;label&gt;</code> too.</li>
+            <li><code>inputmode</code> / <code>list</code> — better keyboards and suggestions
+            without custom JavaScript.</li>
+            <li>Group the most important field first, keep forms short, and never clear a
+            field the user already filled in.</li>
+        </ul>
+
+        <h2 id="a11y">Form accessibility checklist</h2>
+        <ul>
+            <li>Every control has a real, associated <code>&lt;label&gt;</code>.</li>
+            <li>Instructions are visible text — not <code>title</code> tooltips alone.</li>
+            <li>Errors are announced: pair invalid fields with text (e.g. via
+            <code>aria-describedby</code>), never colour alone.</li>
+            <li>Everything is reachable and operable with the <strong>keyboard only</strong>
+            (Tab, Enter, Space, arrow keys).</li>
+            <li>The tab order matches the visual order (don't use positive
+            <code>tabindex</code>).</li>
+            <li>Touch targets are at least ~44×44 CSS pixels.</li>
+        </ul>
+
+        <h2 id="exercise">Your exercise 🏋️</h2>
+        <div class="exercise">
+            <h3>Build a contact form</h3>
+            <p>Create <code>contact.html</code> with a form that has:</p>
+            <ol>
+                <li>Name, email (<code>type="email"</code>), subject
+                (<code>&lt;select&gt;</code>) and message
+                (<code>&lt;textarea&gt;</code>) — each with a proper label and
+                <code>name</code>.</li>
+                <li>A required checkbox "I agree to the privacy policy".</li>
+                <li>A <code>&lt;fieldset&gt;</code> grouping a radio group for "How did you hear
+                about us?".</li>
+                <li><code>required</code> plus one <code>pattern</code> or
+                <code>minlength</code> validation rule.</li>
+                <li>A submit button and a <code>type="button"</code> "Clear" button that you
+                wire up later with JavaScript.</li>
+                <li>Zero validator errors on the <a href="https://validator.w3.org/#validate_by_input"
+                target="_blank" rel="noopener">W3C Validator</a>.</li>
+            </ol>
+        </div>
+
+        <nav class="pager" aria-label="Chapter pagination">
+            <a href="../03-lists-tables/index.html"><span class="label">← Previous</span>Lists &amp; Tables</a>
+            <a class="next" href="../05-semantics/index.html"><span class="label">Next chapter →</span>Semantic HTML</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><span class="brand-badge" aria-hidden="true">5</span> HTML5 Tutorial</div>
+                    <p>A free, open-source, beginner-first guide to learning HTML.</p>
+                </div>
+                <div>
+                    <h4>Chapters</h4>
+                    <a href="../01-basics/index.html">1. HTML Basics</a>
+                    <a href="../02-links-images/index.html">2. Links &amp; Images</a>
+                    <a href="../03-lists-tables/index.html">3. Lists &amp; Tables</a>
+                    <a href="../04-forms/index.html">4. Forms &amp; Inputs</a>
+                </div>
+                <div>
+                    <h4>More</h4>
+                    <a href="../05-semantics/index.html">5. Semantic HTML</a>
+                    <a href="../06-multimedia/index.html">6. Multimedia</a>
+                    <a href="../07-metadata-seo/index.html">7. Metadata &amp; SEO</a>
+                    <a href="../08-final-project/index.html">8. Final Project</a>
+                </div>
+                <div>
+                    <h4>Reference</h4>
+                    <a href="../html5_basic.html">Basics Cheat Sheet</a>
+                    <a href="../quick_reference.html">Quick Reference</a>
+                    <a href="../index.html#resources">More resources</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 HTML5 Tutorial — MIT Licensed.</span>
+                <a href="../index.html">← Back to home</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+
+
